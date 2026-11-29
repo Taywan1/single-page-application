@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6750A4">
+<title>Tarefas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="w bar">
+  <div style="flex:1"><h1>Tarefas</h1><p id="sub"></p></div>
+  <button class="ib" id="speak" data-i="vol" aria-label="Ler tarefas pendentes em voz alta"></button>
+  <button class="ib" id="share" data-i="share" aria-label="Compartilhar lista"></button>
+  <button class="ib" id="more" data-i="more" aria-label="Mais opções"></button>
+</div></header>
+<main class="w">
+  <section class="hero" aria-label="Resumo do progresso">
+    <div class="hc"><p>Seu progresso</p><div class="num"><span id="hn">0</span><small id="ht">/ 0</small></div><p id="hs">tarefas concluídas</p></div>
+    <canvas id="c3d" aria-hidden="true"></canvas>
+  </section>
+  <div class="chips" role="group" aria-label="Filtrar tarefas">
+    <button class="chip" data-f="all">Todas</button>
+    <button class="chip" data-f="open">Pendentes</button>
+    <button class="chip" data-f="done">Concluídas</button>
+  </div>
+  <div id="list"></div>
+</main>
+<button class="fab" id="add"><span data-i="add"></span>Nova tarefa</button>
+<div id="sn" role="status" aria-live="polite"></div>
+
+<dialog id="dNew" aria-labelledby="tNew"><form id="f">
+  <h2 id="tNew">Nova tarefa</h2>
+  <div class="f"><input id="tx" placeholder=" " required maxlength="120" autocomplete="off"><label for="tx">O que precisa ser feito?</label></div>
+  <div class="f"><input id="due" type="datetime-local"><label for="due" class="up">Lembrete (opcional)</label></div>
+  <p class="hp">O lembrete avisa enquanto o app estiver aberto.</p>
+  <label class="chk"><input type="checkbox" id="geo"> Anexar minha localização</label>
+  <div class="act"><button type="button" class="tb" id="cancel">Cancelar</button><button class="tb" id="ok">Salvar tarefa</button></div>
+</form></dialog>
+
+<dialog id="dMenu" aria-label="Mais opções">
+  <button class="mi" id="mu" data-i="note"><span class="lb"></span></button>
+  <button class="mi" id="fx" data-i="vol"><span class="lb"></span></button>
+  <button class="mi" id="cp" data-i="copy">Copiar lista</button>
+  <button class="mi" id="exp" data-i="down">Exportar tarefas (.json)</button>
+  <button class="mi" id="imp" data-i="up">Importar tarefas (.json)</button>
+  <button class="mi" id="clr" data-i="del">Limpar concluídas</button>
+</dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script src="script.js"></script>
+<script src="music.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
