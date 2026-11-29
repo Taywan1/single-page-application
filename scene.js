@@ -58,7 +58,7 @@ try{
     draw();
   };
   const go=()=>{last=0;r.setAnimationLoop(!reduce&&vis&&!document.hidden?loop:null)};
-  const rs=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
+  const rs=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(7,2.7/(Math.tan(20*Math.PI/180)*cam.aspect));cam.updateProjectionMatrix();draw()};
   col();new ResizeObserver(rs).observe(cv);
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(cv);
   document.addEventListener("visibilitychange",go);

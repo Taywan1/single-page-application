@@ -71,9 +71,10 @@ function remove(id){
 }
 
 /* Geolocation */
+let geoErr=0;
 const getPos=()=>new Promise(r=>{
   if(!navigator.geolocation)return r(null);
-  navigator.geolocation.getCurrentPosition(p=>r([+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]),()=>r(null),{timeout:10000});
+  navigator.geolocation.getCurrentPosition(p=>r([+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]),e=>{geoErr=e.code;r(null)},{timeout:10000});
 });
 
 const dNew=$("#dNew"),dMenu=$("#dMenu");
@@ -83,12 +84,12 @@ $("#f").addEventListener("submit",async e=>{
   e.preventDefault();
   const t={id:nid(),text:$("#tx").value.trim(),done:false,due:$("#due").value,geo:null};
   if(!t.text)return;
-  $("#ok").disabled=true;
+  $("#ok").disabled=true;$("#ok").textContent=$("#geo").checked?"Obtendo localização…":"Salvando…";
   if(t.due&&"Notification" in window&&Notification.permission=="default"){try{await Notification.requestPermission()}catch{}}
   const wantGeo=$("#geo").checked;
-  if(wantGeo)t.geo=await getPos();
-  tasks.unshift(t);lastNew=t.id;save();render();sched(t);dNew.close();$("#ok").disabled=false;vib(20);
-  if(wantGeo&&!t.geo)toast("Tarefa salva, mas não foi possível obter a localização");
+  if(wantGeo){geoErr=0;t.geo=await getPos()}
+  tasks.unshift(t);lastNew=t.id;save();render();sched(t);dNew.close();$("#ok").disabled=false;$("#ok").textContent="Salvar tarefa";vib(20);
+  if(wantGeo&&!t.geo)toast("Tarefa salva sem localização: "+({1:"permissão negada",2:"localização indisponível neste navegador",3:"tempo esgotado"}[geoErr]||"recurso indisponível"),5000);
 });
 
 /* Lista: marcar, excluir e arrastar (Pointer Events) */
